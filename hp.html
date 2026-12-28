@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#103749">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://script.google.com; script-src 'sha256-+KZgxyOaM4/cCJNxfdc4NEQEzmRODADLv1j2yd1a9nc='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://script.google.com; script-src 'sha256-Fgb+gt+UtxzETGamfgv8d9FG243S9kVZmB/NYf+mAoc='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Masuk Guru dan Wali Kelas | e-Rapor SMK Darul Ma’rifat</title>
 <style>
 *{box-sizing:border-box}
@@ -76,12 +76,33 @@ iframe.tunggu{visibility:hidden;pointer-events:none}
     }catch(_){}
     return false;
   }
+  // Ruang simpan khusus tab. Portal hanya menerima amplop terenkripsi.
+  // Kanal ini dibuat sekali untuk frame yang telah melewati verifikasi asal dan rantai frame.
+  function bukaKanal(ev){
+    if(typeof MessageChannel==='undefined')return;
+    const kanal=new MessageChannel(), k='er.v23.tab.28';
+    let isi='',aktif=true;
+    try{isi=sessionStorage.getItem(k)||''}catch(_){aktif=false}
+    kanal.port1.onmessage=({data})=>{
+      if(!data||!Number.isSafeInteger(data.n))return;
+      let ok=false;
+      try{
+        if(data.v==='')sessionStorage.removeItem(k);
+        else if(typeof data.v==='string'&&data.v.length<3600000&&/^[0-9a-f]{64}\.[A-Za-z0-9+/=]+$/.test(data.v))sessionStorage.setItem(k,data.v);
+        else throw Error();
+        ok=true;
+      }catch(_){}
+      kanal.port1.postMessage({n:data.n,ok});
+    };
+    ev.source.postMessage({jenis:'er-tab-28',isi,aktif},ev.origin,[kanal.port2]);
+  }
   function terima(ev){
     if(siap||!/^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/.test(ev.origin)||!milikLayar(ev.source))return;
     if(ev.data==='erapor-hp-buka-1'){
       ev.source.postMessage('erapor-hp-portal-1',ev.origin);
     }else if(ev.data==='erapor-hp-siap-1'){
       siap=true;
+      bukaKanal(ev);
       window.clearTimeout(batas);
       window.removeEventListener('message',terima);
       awal.hidden=true;
