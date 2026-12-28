@@ -19,6 +19,16 @@ a{background:#056757;color:white;gap:0;justify-content:center;width:fit-content;
 details{margin-top:23px;max-width:410px}summary{cursor:pointer;color:#116359;font-size:14px;font-weight:650;width:fit-content}details p{font-size:15px;margin:12px 0 0}
 .art{min-width:0;display:block;width:100%;height:auto;border-radius:32px}footer{border-top:1px solid #d3dfdf;font-size:13px;color:#47636b;margin-bottom:0}
 @media(max-width:680px){header small{display:none}header,footer{padding:17px 0}main{grid-template-columns:1fr;gap:27px;padding:32px 0}h1{font-size:clamp(30px,10.3vw,62px);margin:9px 0 14px}h1 span{display:inline}p{font-size:16px;margin-bottom:21px;max-width:none}details{margin-top:18px}a{width:100%}.art{height:max(200px,65vw);object-fit:cover;border-radius:21px}footer{flex-wrap:wrap;gap:4px 20px}.brand{font-size:16px}.brand svg{width:38px;height:38px}}
+.bantuan{margin-top:22px;max-width:410px;padding:16px 18px;border:1px solid #d1e1dc;background:#fff;border-radius:15px}
+.bantuan h2{font-size:16px;line-height:1.35;color:#103749;margin:0 0 7px;display:flex;align-items:center}
+.bantuan h2 svg{color:#087565;flex:none;margin-right:9px}
+.bantuan p{font-size:15px;margin:0;line-height:1.5}
+.bantuan a{font-size:15px;box-shadow:none;color:#056757;background:#e9f5f1;padding:10px 13px;border-radius:9px;margin-top:12px;min-height:44px;line-height:1.35}
+.bantuan a svg{flex:none;margin-left:10px}
+.bantuan a:hover{background:#d9eee7}
+details{margin-top:10px}summary{padding:10px 0}
+@media(max-width:680px){.bantuan{margin-top:17px;max-width:none;padding:14px 15px}details{max-width:none}main{gap:16px}summary{font-size:15px;min-height:44px}}
+@media(min-width:681px) and (max-width:930px){h1{font-size:50px}main{gap:4%;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -32,7 +42,12 @@ details{margin-top:23px;max-width:410px}summary{cursor:pointer;color:#116359;fon
 <h1>e-Rapor <span>Terpadu</span></h1>
 <p>Masuk dengan username dan password dari admin sekolah. Kelas dan mata pelajaran akan muncul sesuai penugasan Anda.</p>
 <a href="https://script.google.com/macros/s/AKfycbxR9Rl-c44RsYG3BkLz1EffxkuCnbiXQl5IK1kxuQ_ke2s5KfHugTlnkRgHO4TyYLx8/exec" rel="noreferrer">Masuk e-Rapor <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<details><summary>Butuh bantuan masuk?</summary><p>Tombol di atas membuka halaman login sekolah di script.google.com. Gunakan password e-Rapor yang diberikan admin. Jika lupa password atau kelas belum muncul, hubungi admin sekolah.</p></details>
+<aside class="bantuan" aria-labelledby="bantu-hp">
+<h2 id="bantu-hp"><svg width="16" height="21" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1" width="13" height="20" rx="3"/><path d="M6 4h4M7 18h2"/></svg>Google Drive muncul di HP?</h2>
+<p>Di Chrome Android, tekan lama tombol <strong>Masuk e-Rapor</strong>, lalu pilih <strong>Buka di tab Samaran</strong>. Jika memakai akun Google sekolah, coba juga tautan berikut.</p>
+<a href="https://script.google.com/a/macros/admin.sma.belajar.id/s/AKfycbxR9Rl-c44RsYG3BkLz1EffxkuCnbiXQl5IK1kxuQ_ke2s5KfHugTlnkRgHO4TyYLx8/exec" rel="noreferrer">Coba tautan sekolah <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</aside>
+<details><summary>Butuh bantuan masuk?</summary><p>Jika tautan terbuka di WhatsApp atau Gmail, salin alamat portal ke Chrome. Anda juga bisa membuka tab Samaran lewat menu ⋮ dan mengetik <strong>wiwinmuhtarom.github.io/e-rapor/</strong>.</p><p>Masukkan username dan password e-Rapor hanya di halaman login sekolah di <strong>script.google.com</strong>. Jika lupa password atau kelas belum muncul, hubungi admin sekolah.</p></details>
 </section>
 <svg class="art" viewBox="0 0 560 510" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
 <defs>
