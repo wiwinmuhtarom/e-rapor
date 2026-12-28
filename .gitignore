@@ -1,0 +1,10 @@
+# Portal publik. Abaikan berkas baru di luar daftar aset web saat memakai Git lokal.
+# Periksa isi setiap berkas sebelum mengunggah lewat situs GitHub.
+*
+!/.gitignore
+!/index.html
+!/hp.html
+!/utama-v23-??????????.js
+!/berkas-v23-??????????.js
+!/cetak-v23-??????????.js
+!/lambang-v23.jpg
