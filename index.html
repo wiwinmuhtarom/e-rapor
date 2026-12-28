@@ -19,16 +19,25 @@ a{background:#056757;color:white;gap:0;justify-content:center;width:fit-content;
 details{margin-top:23px;max-width:410px}summary{cursor:pointer;color:#116359;font-size:14px;font-weight:650;width:fit-content}details p{font-size:15px;margin:12px 0 0}
 .art{min-width:0;display:block;width:100%;height:auto;border-radius:32px}footer{border-top:1px solid #d3dfdf;font-size:13px;color:#47636b;margin-bottom:0}
 @media(max-width:680px){header small{display:none}header,footer{padding:17px 0}main{grid-template-columns:1fr;gap:27px;padding:32px 0}h1{font-size:clamp(30px,10.3vw,62px);margin:9px 0 14px}h1 span{display:inline}p{font-size:16px;margin-bottom:21px;max-width:none}details{margin-top:18px}a{width:100%}.art{height:max(200px,65vw);object-fit:cover;border-radius:21px}footer{flex-wrap:wrap;gap:4px 20px}.brand{font-size:16px}.brand svg{width:38px;height:38px}}
-.bantuan{margin-top:22px;max-width:410px;padding:16px 18px;border:1px solid #d1e1dc;background:#fff;border-radius:15px}
-.bantuan h2{font-size:16px;line-height:1.35;color:#103749;margin:0 0 7px;display:flex;align-items:center}
-.bantuan h2 svg{color:#087565;flex:none;margin-right:9px}
-.bantuan p{font-size:15px;margin:0;line-height:1.5}
-.bantuan a{font-size:15px;box-shadow:none;color:#056757;background:#e9f5f1;padding:10px 13px;border-radius:9px;margin-top:12px;min-height:44px;line-height:1.35}
-.bantuan a svg{flex:none;margin-left:10px}
-.bantuan a:hover{background:#d9eee7}
-details a{font-size:15px;padding:10px 14px;margin:12px 0 0;min-height:44px}details{margin-top:10px}summary{padding:10px 0}
-@media(max-width:680px){.bantuan{margin-top:17px;max-width:none;padding:14px 15px}details{max-width:none}main{gap:16px}summary{font-size:15px;min-height:44px}}
+nav,details{width:100%;max-width:390px}
+nav a{display:flex;width:100%;justify-content:flex-start;align-items:center;min-height:58px;padding:14px 18px;line-height:1.35;border:1.5px solid transparent}
+nav a+a{margin-top:12px}
+nav a.admin{color:#103749;background:#fff;border-color:#abc6c3;box-shadow:0 2px 5px #10374906}
+nav a.admin:hover{background:#edf6f2;border-color:#056757}
+nav svg{flex:none}
+nav .peran{margin:0 14px 0 0}
+nav .panah{margin:0 0 0 auto}
+nav a span{padding-right:10px}
+details{margin-top:12px}summary{padding:10px 0;min-height:44px;font-size:15px}
+details a{font-size:15px;padding:10px 14px;margin:12px 0 0;min-height:44px}
+details p{margin:6px 0 14px}
+@media(max-width:680px){main{gap:16px}nav,details{max-width:none}}
 @media(min-width:681px) and (max-width:930px){h1{font-size:50px}main{gap:4%;grid-template-columns:1fr 1fr}}
+@media(max-width:380px),(min-width:681px) and (max-width:790px){
+nav a{min-height:54px;font-size:15px;padding:12px}
+nav svg{width:19px;height:19px}nav .peran{margin-right:9px}nav a span{padding-right:5px}
+}
+@media(max-width:335px){nav a{font-size:14px;padding:11px}nav .peran{margin-right:8px}}
 </style>
 </head>
 <body>
@@ -40,17 +49,20 @@ details a{font-size:15px;padding:10px 14px;margin:12px 0 0;min-height:44px}detai
 <section>
 <small>Ruang guru</small>
 <h1>e-Rapor <span>Terpadu</span></h1>
-<p>Masuk dengan username dan password dari admin sekolah. Kelas dan mata pelajaran akan muncul sesuai penugasan Anda.</p>
-<a href="https://script.google.com/macros/s/AKfycbxR9Rl-c44RsYG3BkLz1EffxkuCnbiXQl5IK1kxuQ_ke2s5KfHugTlnkRgHO4TyYLx8/exec" rel="noreferrer">Masuk e-Rapor <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<aside class="bantuan" aria-labelledby="bantu-hp">
-<h2 id="bantu-hp"><svg width="16" height="21" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1" width="13" height="20" rx="3"/><path d="M6 4h4M7 18h2"/></svg>Guru dan wali kelas</h2>
-<p>Di Chrome Android, buka e-Rapor di tab biasa tanpa mengganti akun Google. Admin tetap menggunakan tombol di atas.</p>
-<a href="./hp.html">Masuk lewat HP <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-</aside>
-<details><summary>Butuh bantuan masuk?</summary><p>Jika Google Drive muncul di HP, buka portal di Chrome terbaru dan pilih <strong>Masuk lewat HP</strong>. Jika tautan dibuka dari WhatsApp atau Gmail, salin alamat portal ke Chrome.</p>
-<p>Gunakan username dan password e-Rapor dari admin. Pengguna akun Google sekolah juga bisa memilih tautan berikut.</p>
-<a href="https://script.google.com/a/macros/admin.sma.belajar.id/s/AKfycbxR9Rl-c44RsYG3BkLz1EffxkuCnbiXQl5IK1kxuQ_ke2s5KfHugTlnkRgHO4TyYLx8/exec" rel="noreferrer">Coba tautan sekolah <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<p>Jika masih terkendala, tekan lama <strong>Masuk e-Rapor</strong> dan pilih <strong>Buka di tab Samaran</strong>. Hubungi admin sekolah jika lupa password atau kelas belum muncul.</p></details>
+<p>Gunakan akun e-Rapor dari sekolah. Guru dan wali kelas bisa masuk di tab biasa Chrome pada laptop atau HP.</p>
+<nav aria-label="Pilih akses e-Rapor">
+<a href="./hp.html"><svg class="peran" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1.5A4.5 4.5 0 0 1 6.5 14h5a4.5 4.5 0 0 1 4.5 4.5V20M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.4a4.5 4.5 0 0 1 4 4.5V20"/></svg><span>Masuk Guru dan Wali Kelas</span><svg class="panah" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="admin" href="https://script.google.com/macros/s/AKfycbxR9Rl-c44RsYG3BkLz1EffxkuCnbiXQl5IK1kxuQ_ke2s5KfHugTlnkRgHO4TyYLx8/exec" rel="noreferrer"><svg class="peran" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c3 2.2 6 3.2 9 3.7V12c0 4.9-4.1 8-9 10-4.9-2-9-5.1-9-10V6.2c3-.5 6-1.5 9-3.7Z"/><path d="m8.5 12 2.3 2.4 4.8-5"/></svg><span>Masuk Admin</span><svg class="panah" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</nav>
+<details>
+<summary>Butuh bantuan masuk?</summary>
+<p><strong>Guru dan wali kelas</strong> dapat memakai username dan password dari admin. Kelas dan mata pelajaran akan muncul sesuai penugasan.</p>
+<p><strong>Admin</strong> perlu membuka portal dengan akun Google pemilik Spreadsheet, lalu memilih <strong>Masuk Admin</strong>.</p>
+<p>Jika muncul halaman Google Drive atau tautan terbuka di WhatsApp, salin alamat portal ke Chrome terbaru. Guru dan wali kelas bisa langsung memilih <strong>Masuk Guru dan Wali Kelas</strong>.</p>
+<p>Pengguna akun Google sekolah juga dapat mencoba tautan berikut.</p>
+<a href="https://script.google.com/a/macros/admin.sma.belajar.id/s/AKfycbxR9Rl-c44RsYG3BkLz1EffxkuCnbiXQl5IK1kxuQ_ke2s5KfHugTlnkRgHO4TyYLx8/exec" rel="noreferrer">Coba tautan sekolah <svg class="panah" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<p>Hubungi admin sekolah jika lupa password atau kelas belum muncul.</p>
+</details>
 </section>
 <svg class="art" viewBox="0 0 560 510" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
 <defs>
