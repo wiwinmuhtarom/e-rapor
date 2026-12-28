@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="referrer" content="strict-origin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#103749">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://script.google.com; script-src 'sha256-a1yurM6nJsD6IbQMZR3lXn8KxQwqMbTJEAfBhw3mCqA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Masuk lewat HP | e-Rapor SMK Darul Ma’rifat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Arial,sans-serif;color:#103749;background:#eff6f4}
+[hidden]{display:none!important}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:18px}
+section{max-width:410px;width:100%;background:white;border:1px solid #d3e5e1;border-radius:20px;padding:clamp(20px,6vw,34px);box-shadow:0 14px 50px #1037490c}
+.brand{display:flex;align-items:center;font-weight:700;font-size:15px}
+.brand svg{margin-right:10px;flex:none}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.7px;margin:26px 0 10px}
+p{color:#48616c;margin:0 0 16px;font-size:15px}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#086559;font-weight:700;font-size:15px}
+#ulang{width:100%;background:#066855;color:white;border-radius:12px;padding:12px 20px;text-decoration:none;margin-bottom:8px}
+a:focus-visible{outline:3px solid #c06b11;outline-offset:3px}
+progress{display:block;width:100%;height:7px;accent-color:#087565;margin:18px 0 12px}
+iframe{background:#f1f6f8;display:block;border:0;width:100%;height:100vh;height:100dvh;position:fixed;inset:0}
+iframe.tunggu{visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+<main id="awal">
+<section>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#103749"/><path d="M8 13q7-1 14 3 7-4 14-3v17q-7-1-14 3-7-4-14-3z" stroke="white" stroke-width="2" fill="none"/><path d="M22 17v15" stroke="white" stroke-width="2"/><path d="m13 21 2.5 2.5L20 18" fill="none" stroke="#ffc472" stroke-width="2"/></svg>SMK Darul Ma’rifat</div>
+<div role="status" aria-live="polite">
+<h1 id="judul">Membuka e-Rapor…</h1>
+<p id="teks">Menyiapkan halaman masuk guru dan wali kelas di tab ini.</p>
+<progress id="proses" aria-label="Menyiapkan e-Rapor"></progress>
+</div>
+<noscript><p>Aktifkan JavaScript untuk membuka e-Rapor.</p></noscript>
+<a id="ulang" href="./hp.html" hidden>Coba lagi</a>
+<a href="./">Kembali ke portal</a>
+</section>
+</main>
+<script>
+'use strict';
+(function(){
+  const elemen=id=>document.getElementById(id);
+  const awal=elemen('awal');
+  function bantuan(judul,teks,ulang){
+    elemen('judul').textContent=judul;
+    elemen('teks').textContent=teks;
+    elemen('proses').hidden=true;
+    elemen('ulang').hidden=!ulang;
+  }
+  if(window!==window.top || location.origin!=='https://wiwinmuhtarom.github.io'){
+    bantuan('Buka portal resmi','Buka wiwinmuhtarom.github.io/e-rapor/ langsung di Chrome.',false);
+    return;
+  }
+  const layar=document.createElement('iframe');
+  if(!('credentialless' in layar)){
+    bantuan('Buka di Chrome terbaru','Gunakan Chrome terbaru di Android. Anda juga bisa kembali ke portal dan memilih Masuk e-Rapor.',false);
+    return;
+  }
+  layar.credentialless=true;
+  layar.className='tunggu';
+  layar.title='e-Rapor untuk guru dan wali kelas';
+  layar.referrerPolicy='strict-origin';
+  layar.src='https://script.google.com/macros/s/AKfycbxR9Rl-c44RsYG3BkLz1EffxkuCnbiXQl5IK1kxuQ_ke2s5KfHugTlnkRgHO4TyYLx8/exec?layar=hp';
+  let siap=false;
+  function milikLayar(sumber){
+    try{
+      let w=sumber;
+      for(let i=0;i<5 && w && w!==window;i++){
+        if(w===layar.contentWindow)return true;
+        w=w.parent;
+      }
+    }catch(_){}
+    return false;
+  }
+  function terima(ev){
+    if(siap||!/^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/.test(ev.origin)||!milikLayar(ev.source))return;
+    if(ev.data==='erapor-hp-buka-1'){
+      ev.source.postMessage('erapor-hp-portal-1',ev.origin);
+    }else if(ev.data==='erapor-hp-siap-1'){
+      siap=true;
+      window.clearTimeout(batas);
+      window.removeEventListener('message',terima);
+      awal.hidden=true;
+      layar.className='';
+    }
+  }
+  const batas=setTimeout(()=>{
+    if(!siap)bantuan('Halaman belum terbuka','Pastikan koneksi stabil dan buka halaman ini di Chrome terbaru. Jika masih terkendala, kembali ke portal untuk memilih cara masuk lain.',true);
+  },20000);
+  window.addEventListener('message',terima);
+  document.body.appendChild(layar);
+})();
+</script>
+</body>
+</html>
